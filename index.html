@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading...</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #f6f6f6; font-family: 'Inter', -apple-system, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  .loader { text-align: center; color: #333; }
+  .spinner { width: 40px; height: 40px; border: 3px solid #e5e5e5; border-top-color: #E10098; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .error { color: #E74C3C; margin-top: 16px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="loader" id="loader">
+  <div class="spinner"></div>
+  <p>Loading document...</p>
+</div>
+<script>
+(async function() {
+  const STORAGE_URL = 'https://bbqscxpudfuiopguagsh.supabase.co/storage/v1/object/public/viewer/index.html';
+  try {
+    const resp = await fetch(STORAGE_URL + '?t=' + Date.now());
+    if (!resp.ok) throw new Error('Failed to load: ' + resp.status);
+    const html = await resp.text();
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (err) {
+    document.getElementById('loader').innerHTML = '<div class="error">Failed to load document. Please try refreshing.<br>' + err.message + '</div>';
+  }
+})();
+</script>
+</body>
+</html>
